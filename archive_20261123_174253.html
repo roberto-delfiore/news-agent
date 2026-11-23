@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest News: artificial intelligence</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .timestamp {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        .summary {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .summary h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+        }
+        .summary h2::before {
+            content: "📊";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .summary h3 {
+            color: #2980b9;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        .summary ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .summary li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        .summary strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .summary p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .news-item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+        }
+        .news-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .news-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            image-rendering: high-quality;
+            filter: contrast(1.1) saturate(1.1);
+            transition: transform 0.3s ease;
+        }
+        .news-image:hover {
+            transform: scale(1.02);
+        }
+        .news-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .news-title {
+            color: #2c3e50;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .news-title a {
+            color: #2c3e50;
+            text-decoration: none;
+        }
+        .news-title a:hover {
+            color: #3498db;
+        }
+        .news-source {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+        .news-date {
+            color: #95a5a6;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+        }
+        .news-snippet {
+            color: #34495e;
+            line-height: 1.5;
+        }
+        .no-news {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 40px;
+        }
+        /* Image quality improvements */
+        .news-image {
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+        /* Better image rendering for high DPI displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .news-image {
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+        }
+    </style>
+    <script>
+        // Image quality enhancement script
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.news-image');
+            images.forEach(img => {
+                // Force high quality rendering
+                img.style.imageRendering = 'high-quality';
+                img.style.imageRendering = '-webkit-optimize-contrast';
+                
+                // Add error handling for better fallback
+                img.addEventListener('error', function() {
+                    this.style.display = 'none';
+                    const placeholder = this.nextElementSibling;
+                    if (placeholder && placeholder.classList.contains('news-image-placeholder')) {
+                        placeholder.style.display = 'flex';
+                    }
+                });
+                
+                // Add load event for smooth transition
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>📰 Latest News: artificial intelligence</h1>
+        <div class="timestamp">Last updated: 2026-11-23 17:40:42</div>
+        
+        <div class="summary">
+            <h2>News Analysis</h2>
+            Summary generation failed. Found 10 articles about artificial intelligence. Error: Invalid argument provided to Gemini: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+        </div>
+        
+        <h2>📋 Recent Articles</h2>
+        <div class="news-grid">
+
+            <div class="news-item">
+                <img src="news_images/Silicon Speech Should the First Amendment Protect _4d8b9425.jpg" 
+                        alt="Silicon Speech: Should the First Amendment Protect Artificial Intelligence? – A Respectfully Dissent Series Debate" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Vanderbilt Law School</div>
+                <div class="news-title">
+                    <a href="https://law.vanderbilt.edu/silicon-speech-should-the-first-amendment-protect-artificial-intelligence-a-respectfully-dissent-series-debate/" target="_blank">Silicon Speech: Should the First Amendment Protect Artificial Intelligence? – A Respectfully Dissent Series Debate</a>
+                </div>
+                <div class="news-source">Source: Vanderbilt Law School</div>
+                <div class="news-date">Date: 2 hours ago</div>
+                <div class="news-snippet">Three First Amendment experts faced off on whether and to what extent AI speech is constitutionally protected from government regulation.</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/AI Is Advancing Faster Than It Can Be Tested How C_49880887.jpg" 
+                        alt="AI Is Advancing Faster Than It Can Be Tested. How Can Science Keep Up?" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 National Academies of Sciences, Engineering, and Medicine</div>
+                <div class="news-title">
+                    <a href="https://www.nationalacademies.org/news/ai-is-advancing-faster-than-it-can-be-tested-how-can-science-keep-up" target="_blank">AI Is Advancing Faster Than It Can Be Tested. How Can Science Keep Up?</a>
+                </div>
+                <div class="news-source">Source: National Academies of Sciences, Engineering, and Medicine</div>
+                <div class="news-date">Date: 3 hours ago</div>
+                <div class="news-snippet">As AI models become more capable and are deployed for more ambitious and unprecedented scientific tasks, finding ways to evaluate their performance becomes...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/From Wall Street to Main Street how artificial int_49a6db7d.png" 
+                        alt="From Wall Street to Main Street, how artificial intelligence is affecting the economy" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 NPR</div>
+                <div class="news-title">
+                    <a href="https://www.npr.org/2026/11/23/nx-s1-6048690/from-wall-street-to-main-street-how-artificial-intelligence-is-affecting-the-economy" target="_blank">From Wall Street to Main Street, how artificial intelligence is affecting the economy</a>
+                </div>
+                <div class="news-source">Source: NPR</div>
+                <div class="news-date">Date: 6 hours ago</div>
+                <div class="news-snippet">Artificial intelligence is sending shock waves through the stock market, as investors try to predict how their big bets will pay off.</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Opinion  Artificial Intelligence Cant Replace a Do_e4302dd6.jpg" 
+                        alt="Opinion | Artificial Intelligence Can’t Replace a Doctor" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 WSJ</div>
+                <div class="news-title">
+                    <a href="https://www.wsj.com/opinion/artificial-intelligence-cant-replace-a-doctor-ba5192c4" target="_blank">Opinion | Artificial Intelligence Can’t Replace a Doctor</a>
+                </div>
+                <div class="news-source">Source: WSJ</div>
+                <div class="news-date">Date: 8 minutes ago</div>
+                <div class="news-snippet">The takeaway from Katherine Bindley's years-long ordeal isn't that patients need an artificial intelligence algorithm or an out-of-network surgeon to reach...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/UN chief urges talks on global AI safety framework_f6a30e78.jpg" 
+                        alt="UN chief urges talks on global AI safety framework, warns of historic shift in power" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 UN News</div>
+                <div class="news-title">
+                    <a href="https://news.un.org/en/story/2026/11/1168861" target="_blank">UN chief urges talks on global AI safety framework, warns of historic shift in power</a>
+                </div>
+                <div class="news-source">Source: UN News</div>
+                <div class="news-date">Date: 4 minutes ago</div>
+                <div class="news-snippet">UN Secretary-General António Guterres on Monday called on Member States to begin discussions on a multilateral framework for managing the risks of...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="https://news.mst.edu/files/2026/11/20260226-Campus-BF-2-2.jpg" 
+                        alt="Inside the AI boom and its impact on S&T grads" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Missouri S&T</div>
+                <div class="news-title">
+                    <a href="https://news.mst.edu/academics/inside-the-ai-boom-and-its-impact-on-st-grads/" target="_blank">Inside the AI boom and its impact on S&T grads</a>
+                </div>
+                <div class="news-source">Source: Missouri S&T</div>
+                <div class="news-date">Date: 1 hour ago</div>
+                <div class="news-snippet">Anthropic has made history with the largest initial public offering (IPO) on record, raising billions and reshaping the technology and investment landscape.</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/New approach enables physically consistent AI mode_a1cef961.jpg" 
+                        alt="New approach enables physically consistent AI models of chaotic systems" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Tech Xplore</div>
+                <div class="news-title">
+                    <a href="https://techxplore.com/news/2026-11-approach-enables-physically-ai-chaotic.html" target="_blank">New approach enables physically consistent AI models of chaotic systems</a>
+                </div>
+                <div class="news-source">Source: Tech Xplore</div>
+                <div class="news-date">Date: 1 hour ago</div>
+                <div class="news-snippet">Modeling of complex, chaotic processes such as weather and climate patterns and turbulent flows in aviation or in ocean currents has advanced enormously in...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Half of holiday shoppers plan to use AI this seaso_bf374442.jpg" 
+                        alt="Half of holiday shoppers plan to use AI this season" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 National Retail Federation | NRF</div>
+                <div class="news-title">
+                    <a href="https://nrf.com/blog/half-of-holiday-shoppers-plan-to-use-ai-this-season" target="_blank">Half of holiday shoppers plan to use AI this season</a>
+                </div>
+                <div class="news-source">Source: National Retail Federation | NRF</div>
+                <div class="news-date">Date: 2 hours ago</div>
+                <div class="news-snippet">Gen Z (68%) and millennials (63%) lead AI adoption this holiday season, using it for gift ideas, product research, deal hunting and even final decisions.</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Keys History The landscape is changing with artifi_3c883073.jpg" 
+                        alt="Keys History: The landscape is changing with artificial intelligence" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Keys Weekly Newspapers</div>
+                <div class="news-title">
+                    <a href="https://keysweekly.com/42/keys-history-the-landscape-is-changing-with-artificial-intelligence/" target="_blank">Keys History: The landscape is changing with artificial intelligence</a>
+                </div>
+                <div class="news-source">Source: Keys Weekly Newspapers</div>
+                <div class="news-date">Date: 1 hour ago</div>
+                <div class="news-snippet">I am not one to embrace change, and with every trip around the sun, it becomes clearer that I'm not warming up to the idea. As someone who has spent.</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Thought for the week Human beings not human doings_4be8d5b8.jpg" 
+                        alt="Thought for the week: Human beings, not human doings: Flourishing in the age of AI" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 IAPP</div>
+                <div class="news-title">
+                    <a href="https://iapp.org/news/a/thought-for-the-week-human-beings-not-human-doings-flourishing-in-the-age-of-ai" target="_blank">Thought for the week: Human beings, not human doings: Flourishing in the age of AI</a>
+                </div>
+                <div class="news-source">Source: IAPP</div>
+                <div class="news-date">Date: 2 hours ago</div>
+                <div class="news-snippet">How should we prepare children in an age of rapid AI advancement?</div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
