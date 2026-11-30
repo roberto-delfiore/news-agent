@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest News: artificial intelligence</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .timestamp {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        .summary {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .summary h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+        }
+        .summary h2::before {
+            content: "📊";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .summary h3 {
+            color: #2980b9;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        .summary ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .summary li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        .summary strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .summary p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .news-item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+        }
+        .news-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .news-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            image-rendering: high-quality;
+            filter: contrast(1.1) saturate(1.1);
+            transition: transform 0.3s ease;
+        }
+        .news-image:hover {
+            transform: scale(1.02);
+        }
+        .news-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .news-title {
+            color: #2c3e50;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .news-title a {
+            color: #2c3e50;
+            text-decoration: none;
+        }
+        .news-title a:hover {
+            color: #3498db;
+        }
+        .news-source {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+        .news-date {
+            color: #95a5a6;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+        }
+        .news-snippet {
+            color: #34495e;
+            line-height: 1.5;
+        }
+        .no-news {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 40px;
+        }
+        /* Image quality improvements */
+        .news-image {
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+        /* Better image rendering for high DPI displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .news-image {
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+        }
+    </style>
+    <script>
+        // Image quality enhancement script
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.news-image');
+            images.forEach(img => {
+                // Force high quality rendering
+                img.style.imageRendering = 'high-quality';
+                img.style.imageRendering = '-webkit-optimize-contrast';
+                
+                // Add error handling for better fallback
+                img.addEventListener('error', function() {
+                    this.style.display = 'none';
+                    const placeholder = this.nextElementSibling;
+                    if (placeholder && placeholder.classList.contains('news-image-placeholder')) {
+                        placeholder.style.display = 'flex';
+                    }
+                });
+                
+                // Add load event for smooth transition
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>📰 Latest News: artificial intelligence</h1>
+        <div class="timestamp">Last updated: 2026-11-30 18:43:46</div>
+        
+        <div class="summary">
+            <h2>News Analysis</h2>
+            Summary generation failed. Found 10 articles about artificial intelligence. Error: Invalid argument provided to Gemini: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+        </div>
+        
+        <h2>📋 Recent Articles</h2>
+        <div class="news-grid">
+
+            <div class="news-item">
+                <img src="news_images/In the News Melinda Mattox on Technology Outages a_efda2b10.jpg" 
+                        alt="In the News: Melinda Mattox on Technology Outages and Artificial Intelligence" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Newsroom | University of St. Thomas</div>
+                <div class="news-title">
+                    <a href="https://news.stthomas.edu/in-the-news-melinda-mattox-on-technology-outages-and-artificial-intelligence/" target="_blank">In the News: Melinda Mattox on Technology Outages and Artificial Intelligence</a>
+                </div>
+                <div class="news-source">Source: Newsroom | University of St. Thomas</div>
+                <div class="news-date">Date: 3 hours ago</div>
+                <div class="news-snippet">Melinda Mattox of the University of St. Thomas spoke with WCCO Radio about technology outages, cybersecurity and the growing role of AI.</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/The AI Effect Will Artificial Intelligence take yo_21dffeb3.jpg" 
+                        alt="The AI Effect: Will Artificial Intelligence take your job?" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 WFAA</div>
+                <div class="news-title">
+                    <a href="https://www.wfaa.com/article/news/local/ai-effect-artificial-intelligence-take-your-job/287-aaa70e48-f290-4709-b0bb-e6f1733446aa" target="_blank">The AI Effect: Will Artificial Intelligence take your job?</a>
+                </div>
+                <div class="news-source">Source: WFAA</div>
+                <div class="news-date">Date: 3 hours ago</div>
+                <div class="news-snippet">DALLAS, Texas — One of the biggest questions about the growing use of Artificial Intelligence is the impact it will have on the workforce.</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Artificial Intelligence and Human Rights Protectin_30a24e4a.jpg" 
+                        alt="Artificial Intelligence and Human Rights: Protecting Human Dignity in the Age of AI" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 UNESCO</div>
+                <div class="news-title">
+                    <a href="https://www.unesco.org/en/articles/artificial-intelligence-and-human-rights-protecting-human-dignity-age-ai" target="_blank">Artificial Intelligence and Human Rights: Protecting Human Dignity in the Age of AI</a>
+                </div>
+                <div class="news-source">Source: UNESCO</div>
+                <div class="news-date">Date: 2 hours ago</div>
+                <div class="news-snippet">UNESCO, the European Union and the Hashemite Kingdom of Jordan will mark Human Rights Day 2026 with a high-level event exploring the opportunities and...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Opinion  Whats in a name Trump wants everyone to s_509465af.jpeg" 
+                        alt="Opinion | What’s in a name? Trump wants everyone to stop calling AI artificial intelligence" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Poynter</div>
+                <div class="news-title">
+                    <a href="https://www.poynter.org/commentary/2026/super-intelligence-trump-fox-news-executive-order/" target="_blank">Opinion | What’s in a name? Trump wants everyone to stop calling AI artificial intelligence</a>
+                </div>
+                <div class="news-source">Source: Poynter</div>
+                <div class="news-date">Date: 6 hours ago</div>
+                <div class="news-snippet">After ordering federal agencies to rename AI, Trump called out Fox News' Shannon Bream for using the old term. She wasn't deterred.</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Lilly Endowment awards Purdue 25M to advance AI an_9ec02640.jpg" 
+                        alt="Lilly Endowment awards Purdue $25M to advance AI and critical thinking efforts across campus" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Purdue University</div>
+                <div class="news-title">
+                    <a href="https://www.purdue.edu/newsroom/2026/Q4/lilly-endowment-awards-purdue-25m-to-advance-ai-and-critical-thinking-efforts-across-campus" target="_blank">Lilly Endowment awards Purdue $25M to advance AI and critical thinking efforts across campus</a>
+                </div>
+                <div class="news-source">Source: Purdue University</div>
+                <div class="news-date">Date: 5 hours ago</div>
+                <div class="news-snippet">Purdue has been awarded a $25 million grant from Lilly Endowment Inc. to support efforts in developing and implementing approaches to use artificial...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/How AI is changing what it means to be human_82c1b8b1.jpg" 
+                        alt="How AI is changing what it means to be human" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 GZERO Media</div>
+                <div class="news-title">
+                    <a href="https://www.gzeromedia.com/video/quick-take/how-ai-is-changing-what-it-means-to-be-human" target="_blank">How AI is changing what it means to be human</a>
+                </div>
+                <div class="news-source">Source: GZERO Media</div>
+                <div class="news-date">Date: 1 hour ago</div>
+                <div class="news-snippet">In this Quick Take, Ian Bremmer examines how artificial intelligence is advancing faster than society can adapt, raising fundamental questions about the...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/ITS to Host Syracuse University AI Symposium on De_eed9343d.jpg" 
+                        alt="ITS to Host Syracuse University AI Symposium on Dec. 3" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Syracuse University Today</div>
+                <div class="news-title">
+                    <a href="https://news.syr.edu/2026/11/30/its-to-host-syracuse-university-ai-symposium-on-dec-3/" target="_blank">ITS to Host Syracuse University AI Symposium on Dec. 3</a>
+                </div>
+                <div class="news-source">Source: Syracuse University Today</div>
+                <div class="news-date">Date: 2 hours ago</div>
+                <div class="news-snippet">The event explores where AI is headed and how the campus can prepare. Arcovo AI CEO and co-founder Jeff Knauss will deliver the keynote.</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Intelligence by Design_81a508da.jpg" 
+                        alt="Intelligence by Design" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 MTSU News</div>
+                <div class="news-title">
+                    <a href="https://mtsunews.com/2026/11/30/intelligence-by-design/" target="_blank">Intelligence by Design</a>
+                </div>
+                <div class="news-source">Source: MTSU News</div>
+                <div class="news-date">Date: 5 hours ago</div>
+                <div class="news-snippet">Modern Computer Science curriculum is all-in on artificial intelligence (AI), and MTSU is embracing the change. Mark Weiser, an American computer scientist...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="https://wvutoday.wvu.edu/files/d/cc4502dc-5dbf-40d4-b560-38c443d70bee/aishipping1.jpg" 
+                        alt="WVU researcher putting AI tools to work to keep packages moving" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 WVU Today</div>
+                <div class="news-title">
+                    <a href="https://wvutoday.wvu.edu/stories/2026/11/30/wvu-researcher-putting-ai-tools-to-work-to-keep-packages-moving" target="_blank">WVU researcher putting AI tools to work to keep packages moving</a>
+                </div>
+                <div class="news-source">Source: WVU Today</div>
+                <div class="news-date">Date: 5 hours ago</div>
+                <div class="news-snippet">Heading into the holiday season, a West Virginia University researcher is developing artificial intelligence tools to help keep stress at a minimum and...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Food  Water Watchs Promise to You No AI Slop_adb11964.png" 
+                        alt="Food & Water Watch’s Promise to You: No AI Slop" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Food & Water Watch</div>
+                <div class="news-title">
+                    <a href="https://www.foodandwaterwatch.org/news/2026/11/30/our-promise-no-generative-ai-slop/" target="_blank">Food & Water Watch’s Promise to You: No AI Slop</a>
+                </div>
+                <div class="news-source">Source: Food & Water Watch</div>
+                <div class="news-date">Date: 35 minutes ago</div>
+                <div class="news-snippet">Along with advocating for a moratorium on AI data centers, we're committed to not use generative AI in our content. This is why.</div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
