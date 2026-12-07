@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest News: artificial intelligence</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .timestamp {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        .summary {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .summary h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+        }
+        .summary h2::before {
+            content: "📊";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .summary h3 {
+            color: #2980b9;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        .summary ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .summary li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        .summary strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .summary p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .news-item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+        }
+        .news-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .news-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            image-rendering: high-quality;
+            filter: contrast(1.1) saturate(1.1);
+            transition: transform 0.3s ease;
+        }
+        .news-image:hover {
+            transform: scale(1.02);
+        }
+        .news-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .news-title {
+            color: #2c3e50;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .news-title a {
+            color: #2c3e50;
+            text-decoration: none;
+        }
+        .news-title a:hover {
+            color: #3498db;
+        }
+        .news-source {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+        .news-date {
+            color: #95a5a6;
+            font-size: 0.8em;
+            margin-bottom: 10px;
+        }
+        .news-snippet {
+            color: #34495e;
+            line-height: 1.5;
+        }
+        .no-news {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 40px;
+        }
+        /* Image quality improvements */
+        .news-image {
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+        /* Better image rendering for high DPI displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .news-image {
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+        }
+    </style>
+    <script>
+        // Image quality enhancement script
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.news-image');
+            images.forEach(img => {
+                // Force high quality rendering
+                img.style.imageRendering = 'high-quality';
+                img.style.imageRendering = '-webkit-optimize-contrast';
+                
+                // Add error handling for better fallback
+                img.addEventListener('error', function() {
+                    this.style.display = 'none';
+                    const placeholder = this.nextElementSibling;
+                    if (placeholder && placeholder.classList.contains('news-image-placeholder')) {
+                        placeholder.style.display = 'flex';
+                    }
+                });
+                
+                // Add load event for smooth transition
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>📰 Latest News: artificial intelligence</h1>
+        <div class="timestamp">Last updated: 2026-12-07 18:47:39</div>
+        
+        <div class="summary">
+            <h2>News Analysis</h2>
+            Summary generation failed. Found 10 articles about artificial intelligence. Error: Invalid argument provided to Gemini: 400 API key not valid. Please pass a valid API key. [reason: "API_KEY_INVALID"
+domain: "googleapis.com"
+metadata {
+  key: "service"
+  value: "generativelanguage.googleapis.com"
+}
+, locale: "en-US"
+message: "API key not valid. Please pass a valid API key."
+]
+        </div>
+        
+        <h2>📋 Recent Articles</h2>
+        <div class="news-grid">
+
+            <div class="news-item">
+                <img src="news_images/EXCLUSIVE US NSA weighing restrictions on AI-power_155aca2c.jpg" 
+                        alt="EXCLUSIVE: US NSA weighing restrictions on AI-powered cryptography work" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Reuters</div>
+                <div class="news-title">
+                    <a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/" target="_blank">EXCLUSIVE: US NSA weighing restrictions on AI-powered cryptography work</a>
+                </div>
+                <div class="news-source">Source: Reuters</div>
+                <div class="news-date">Date: 8 hours ago</div>
+                <div class="news-snippet">The National Security Agency is weighing sweeping restrictions on cryptography research by AI companies, amid mounting concern over the ability of AI to...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/The Share of Americans Who Get News From AI Chatbo_49d1c40a.png" 
+                        alt="The Share of Americans Who Get News From AI Chatbots Has Ticked Up Since 2025" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Pew Research Center</div>
+                <div class="news-title">
+                    <a href="https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/" target="_blank">The Share of Americans Who Get News From AI Chatbots Has Ticked Up Since 2025</a>
+                </div>
+                <div class="news-source">Source: Pew Research Center</div>
+                <div class="news-date">Date: 55 minutes ago</div>
+                <div class="news-snippet">More than half of Americans who ever get news from AI chatbots say they encounter information that's inaccurate at least sometimes (57%).</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/What does it mean to be a scientist in a world wit_74c2b746.jpg" 
+                        alt="What does it mean to be a scientist in a world with AI?" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 MIT News</div>
+                <div class="news-title">
+                    <a href="https://news.mit.edu/2026/demis-hassabis-what-does-it-mean-be-scientist-world-ai-1207" target="_blank">What does it mean to be a scientist in a world with AI?</a>
+                </div>
+                <div class="news-source">Source: MIT News</div>
+                <div class="news-date">Date: 5 hours ago</div>
+                <div class="news-snippet">In a conversation with MIT President Sally Kornbluth, Nobel laureate and Google DeepMind co-founder Demis Hassabis discussed AI's potential to transform...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Why space data centers cant fuel the AI boom_dc011f13.jpg" 
+                        alt="Why space data centers can’t fuel the AI boom" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Michigan Engineering News</div>
+                <div class="news-title">
+                    <a href="https://news.engin.umich.edu/2026/12/why-space-data-centers-cant-fuel-the-ai-boom/" target="_blank">Why space data centers can’t fuel the AI boom</a>
+                </div>
+                <div class="news-source">Source: Michigan Engineering News</div>
+                <div class="news-date">Date: 46 minutes ago</div>
+                <div class="news-snippet">Space data centers can't meet the AI industry's demand for computing power, according to research led by University of Michigan Engineering.</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/AI  CLS Expanding Curricular Opportunities in the _356ae30f.jpg" 
+                        alt="AI @ CLS: Expanding Curricular Opportunities in the Age of AI" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Columbia Law School</div>
+                <div class="news-title">
+                    <a href="https://www.law.columbia.edu/news/archive/ai-cls-expanding-curricular-opportunities-age-ai" target="_blank">AI @ CLS: Expanding Curricular Opportunities in the Age of AI</a>
+                </div>
+                <div class="news-source">Source: Columbia Law School</div>
+                <div class="news-date">Date: 36 minutes ago</div>
+                <div class="news-snippet">An array of AI-related courses, curricular modules, and learning opportunities led by faculty experts support Columbia Law's efforts to prepare students for...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Chemists Work to Solve Heat Noise Concerns of AI D_0b717a72.jpg" 
+                        alt="Chemists Work to Solve Heat, Noise Concerns of AI Data Centers" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 University of Mississippi | Ole Miss</div>
+                <div class="news-title">
+                    <a href="https://olemiss.edu/news/2026/12/chemists-work-to-solve-heat-noise-concerns-of-ai-data-centers/index.html" target="_blank">Chemists Work to Solve Heat, Noise Concerns of AI Data Centers</a>
+                </div>
+                <div class="news-source">Source: University of Mississippi | Ole Miss</div>
+                <div class="news-date">Date: 2 hours ago</div>
+                <div class="news-snippet">Non-PFAS coolant offers potential way to reduce sound, environmental impact of AI data centers. Home · News; Chemists Work to Solve Heat, Noise Concerns of...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Artificial intelligence in healthcare at ADOPT AI _64adf597.webp" 
+                        alt="Artificial intelligence in healthcare at ADOPT AI 2026" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Servier</div>
+                <div class="news-title">
+                    <a href="https://servier.com/en/newsroom/adopt-ai-vision-patients/" target="_blank">Artificial intelligence in healthcare at ADOPT AI 2026</a>
+                </div>
+                <div class="news-source">Source: Servier</div>
+                <div class="news-date">Date: 6 hours ago</div>
+                <div class="news-snippet">At ADOPT AI 2026, Servier shares how artificial intelligence supports therapeutic research, patient engagement and its digital transformation.</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Who should bear liability when clinical AI goes wr_d3c5b39f.webp" 
+                        alt="Who should bear liability when clinical AI goes wrong?" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Healthcare IT News</div>
+                <div class="news-title">
+                    <a href="https://www.healthcareitnews.com/news/who-should-bear-liability-when-clinical-ai-goes-wrong" target="_blank">Who should bear liability when clinical AI goes wrong?</a>
+                </div>
+                <div class="news-source">Source: Healthcare IT News</div>
+                <div class="news-date">Date: 2 hours ago</div>
+                <div class="news-snippet">Hospitals and health systems are investing considerable time and resources in evaluating artificial intelligence tools before putting them into clinical...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Researchers find that architectural backdoors in A_708f39bb.jpg" 
+                        alt="Researchers find that architectural backdoors in AI models are harder to exploit in the real world" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 Tech Xplore</div>
+                <div class="news-title">
+                    <a href="https://techxplore.com/news/2026-12-architectural-backdoors-ai-harder-exploit.html" target="_blank">Researchers find that architectural backdoors in AI models are harder to exploit in the real world</a>
+                </div>
+                <div class="news-source">Source: Tech Xplore</div>
+                <div class="news-date">Date: 3 hours ago</div>
+                <div class="news-snippet">Imagine a vehicle powered by artificial intelligence whose object detection system has been secretly modified to misidentify stop signs whenever a...</div>
+            </div>
+
+            <div class="news-item">
+                <img src="news_images/Impact of AI on Post Quantum Cryptography_e003f273.png" 
+                        alt="Impact of AI on Post Quantum Cryptography" 
+                        class="news-image" 
+                        loading="lazy"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        onload="this.style.opacity='1';"
+                        style="opacity:0; transition: opacity 0.3s ease;">
+                <div class="news-image-placeholder" style="display:none;">📰 ENISA</div>
+                <div class="news-title">
+                    <a href="https://www.enisa.europa.eu/news/impact-of-ai-on-post-quantum-cryptography" target="_blank">Impact of AI on Post Quantum Cryptography</a>
+                </div>
+                <div class="news-source">Source: ENISA</div>
+                <div class="news-date">Date: 4 hours ago</div>
+                <div class="news-snippet">ENISA is the EU agency dedicated to enhancing cybersecurity in Europe. They offer guidance, tools, and resources to safeguard citizens and businesses from...</div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
